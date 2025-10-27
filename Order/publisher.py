@@ -30,6 +30,16 @@ async def producer_coro(queue, wait_time = 5):
             _is_running = False
 
 
+async def check_tasks(loop: asyncio.AbstractEventLoop):
+    current_events = asyncio.all_tasks()
+
+    for task in current_events:
+        is_paused = (
+            (task.cancelled() or task.done())
+        )
+        if is_paused:
+            ...
+
 
 
 def create_producer(natsConfig, worker_count = 5):
